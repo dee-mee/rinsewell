@@ -79,13 +79,13 @@
   again.addEventListener("click", () => { strokes = 0; mud.style.transition = ""; cover(); }); dirt.onload = () => dirt.decode().then(cover, cover); new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { o.disconnect(); dirt.src = "img/dirty.webp?v=4"; } }, { rootMargin: "250% 0px" }).observe(mud); let mw = innerWidth; addEventListener("resize", () => { if (innerWidth !== mw) { mw = innerWidth; strokes = 0; cover(); } });
 
   /* ---------- booking ---------- */
-  const money = n => `${S.currency} ${n.toLocaleString("en")}`, long = m => m < 60 ? `${m} min` : `${m / 60} hours`, esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  $("#washes").innerHTML = S.washes.map(w => `<label class="opt"><input type="radio" name="wash" value="${esc(w.id)}"${w.id === S.chosen ? " checked" : ""}><b>${esc(w.name)}</b><i>${esc(money(w.price))}</i><span>${esc(w.what)}</span><small>${long(w.mins)}</small></label>`).join("");
+  const long = m => m < 60 ? `${m} min` : `${m / 60} hours`, esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  $("#washes").innerHTML = S.washes.map(w => `<label class="opt"><input type="radio" name="wash" value="${esc(w.id)}"${w.id === S.chosen ? " checked" : ""}><b>${esc(w.name)}</b><i>${long(w.mins)}</i><span>${esc(w.what)}</span></label>`).join("");
   const slots = (d, mins) => { const out = [], n = new Date(); for (let m = S.open.from * 60; m + mins <= S.open.to * 60; m += 30) { const t = new Date(d); t.setHours(0, m, 0, 0); if (t - n > 30 * 6e4) out.push(t); } return out; };
   const wash = () => S.washes.find(w => w.id === $("[name=wash]:checked").value), clock = t => t.toLocaleTimeString("en-GB", { hour: "numeric", minute: "2-digit", hour12: true });
   const days = []; for (let i = 0; days.length < 6 && i < 21; i++) { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + i); if (!S.open.closed.includes(d.getDay()) && slots(d, Math.max(...S.washes.map(w => w.mins))).length) days.push(d); }
   $("#days").innerHTML = days.map((d, i) => `<label class="day"><input type="radio" name="day" value="${i}"${i ? "" : " checked"} aria-label="${d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}">${d.toLocaleDateString("en-GB", { weekday: "short" })}<b>${d.getDate()}</b></label>`).join("");
-  const fill = () => { const s = $("#time"), old = s.value, list = slots(days[+$("[name=day]:checked").value], wash().mins); s.innerHTML = list.map(t => `<option value="${t.getHours() * 60 + t.getMinutes()}">${clock(t)}</option>`).join(""); if ([...s.options].some(o => o.value === old)) s.value = old; $("#go").textContent = `Book ${wash().name}, ${money(wash().price)}`; };
+  const fill = () => { const s = $("#time"), old = s.value, list = slots(days[+$("[name=day]:checked").value], wash().mins); s.innerHTML = list.map(t => `<option value="${t.getHours() * 60 + t.getMinutes()}">${clock(t)}</option>`).join(""); if ([...s.options].some(o => o.value === old)) s.value = old; $("#go").textContent = `Book ${wash().name}`; };
   $("#form").addEventListener("change", fill); fill();
   const via = S.whatsapp ? "WhatsApp" : "email"; $("#note").textContent = `This opens ${S.whatsapp ? "WhatsApp" : "your email app"} with the booking written for you. Press send to finish.`;
   let text = "";
@@ -94,12 +94,12 @@
     e.preventDefault(); const bad = ["#time", "#name", "#plate"].map(q => $(q)).filter(f => { const b = !f.value.trim(); f.setAttribute("aria-invalid", b); return b; });
     if (bad.length) { $("#err").textContent = bad.length > 1 ? "Fill in the marked boxes so we know who is coming." : bad[0].id === "name" ? "Add your name." : bad[0].id === "plate" ? "Add your car or number plate." : "Pick a time."; bad[0].focus(); return; }
     $("#err").textContent = ""; const w = wash(), d = new Date(days[+$("[name=day]:checked").value]); d.setMinutes(+$("#time").value);
-    const when = `${d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })} at ${clock(d)}`; text = `Hello ${S.name}, I'd like to book a wash.\n\nWash: ${w.name} (${money(w.price)})\nWhen: ${when}\nName: ${$("#name").value.trim()}\nCar: ${$("#plate").value.trim()}`;
+    const when = `${d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })} at ${clock(d)}`; text = `Hello ${S.name}, I'd like to book a wash.\n\nWash: ${w.name}\nWhen: ${when}\nName: ${$("#name").value.trim()}\nCar: ${$("#plate").value.trim()}\n\nHow much will it be?`;
     open(S.whatsapp ? `https://wa.me/${S.whatsapp}?text=${encodeURIComponent(text)}` : `mailto:${S.email}?subject=${encodeURIComponent(`Booking: ${w.name}, ${when}`)}&body=${encodeURIComponent(text.replace(/\n/g, "\r\n"))}`);
-    $("#sum").textContent = `${w.name}, ${when}.`; $("#how").textContent = `Your ${via} should be open with the booking written out. Press send and we'll reply to confirm. If nothing opened, copy the details and send them to ${S.whatsapp ? "+" + S.whatsapp : S.email}.`; $("#form").hidden = true; $("#done").hidden = false; $("#done").focus();
+    $("#sum").textContent = `${w.name}, ${when}.`; $("#how").textContent = `Your ${via} should be open with the booking written out. Press send and we'll reply with the price and confirm your time. If nothing opened, copy the details and send them to ${S.whatsapp ? "+" + S.whatsapp : S.email}.`; $("#form").hidden = true; $("#done").hidden = false; $("#done").focus();
   });
   $("#back").addEventListener("click", () => { $("#done").hidden = true; $("#form").hidden = false; $("#name").focus(); });
   $("#copy").addEventListener("click", async e => { try { await navigator.clipboard.writeText(text); e.target.textContent = "Copied"; } catch { e.target.textContent = "Couldn't copy"; } setTimeout(() => e.target.textContent = "Copy the details", 2000); });
   $("#hours").textContent = `Open ${S.hours}.`; const m = $("#mail"); m.textContent = S.email; m.href = "mailto:" + S.email;
-  $("#made").innerHTML = (S.demo ? "Rinsewell is a demo, not a real car wash. The prices are examples. " : "") + `Website by ${esc(S.maker.name)}: <a href="mailto:${esc(S.maker.email)}">${esc(S.maker.email)}</a>`;
+  $("#made").innerHTML = (S.demo ? "Rinsewell is a demo, not a real car wash. " : "") + `Website by ${esc(S.maker.name)}: <a href="mailto:${esc(S.maker.email)}">${esc(S.maker.email)}</a>`;
 })();
