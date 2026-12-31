@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rinsewell car wash | Scroll to wash the car</title>
+<meta name="description" content="Turn the car, scroll to foam it, rinse it and book your wash.">
+<meta name="theme-color" content="#0d0e10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23d9201a'/%3E%3Cpath d='M16 6c4 5.500 6.500 8.800 6.500 12.200a6.500 6.500 0 0 1-13 0C9.500 14.800 12 11.500 16 6z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/lato-black.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css?v=8">
+</head>
+<body>
+<a class="skip" href="#book">Skip to booking</a>
+<header class="top"><a class="brand" href="#wash">rinsewell</a><nav aria-label="Main"><a href="#wipe">Try it</a><a href="#book">Washes</a><a href="#visit">Hours</a></nav><a class="btn" href="#book">Book a wash</a></header>
+<main>
+<section class="wash" id="wash" aria-label="Car wash, step by step">
+  <div class="stage">
+    <canvas id="car" role="img" aria-label="A red sports car, covered in mud, that gets foamed, rinsed and polished as you scroll"></canvas>
+    <canvas id="spray" aria-hidden="true"></canvas><div class="shade"></div>
+    <div class="lines">
+      <div class="line on"><h1>Bring it<br>in filthy.</h1><p class="hint"><span class="fine">Drag the car to turn it. Scroll to wash it.</span><span class="coarse">Swipe the car sideways to turn it. Scroll to wash it.</span></p></div>
+      <div class="line"><h2>Thick foam<br>lifts the dirt.</h2></div>
+      <div class="line"><h2>Water takes<br>it all away.</h2></div>
+      <div class="line"><h2>You drive<br>off shining.</h2><p><a class="btn" href="#book">Book a wash</a></p></div>
+    </div>
+    <ol class="steps" aria-label="Wash steps"><li><button type="button">Dirty</button></li><li><button type="button">Foam</button></li><li><button type="button">Rinse</button></li><li><button type="button">Shine</button></li></ol>
+  </div>
+</section>
+<section class="wipe" id="wipe">
+  <div class="wipe-in"><h2>Go on. Wipe it.</h2><p>Rub the mud off with your <span class="fine">mouse</span><span class="coarse">finger</span>.</p></div>
+  <div class="pane"><img src="img/clean.webp?v=8" alt="The same car, clean and wet" width="1920" height="1080" decoding="async"><canvas id="mud" aria-hidden="true"></canvas><button type="button" class="again" hidden>Make it dirty again</button></div>
+</section>
+<section class="book" id="book">
+  <form id="form" novalidate>
+    <h2>Book your wash</h2>
+    <fieldset class="menu"><legend>Choose a wash</legend><div id="washes"></div></fieldset>
+    <div class="when">
+      <fieldset><legend>Day</legend><div class="days" id="days"></div></fieldset>
+      <div class="row"><label>Time<select id="time" name="time" required></select></label><label>Your name<input id="name" name="name" autocomplete="name" required maxlength="60"></label><label>Car or number plate<input id="plate" name="plate" autocomplete="off" required maxlength="40" placeholder="KDA 123A"></label></div>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn big" type="submit"><span id="go">Book now</span></button>
+      <p class="note" id="note"></p>
+    </div>
+  </form>
+  <div class="done" id="done" hidden tabindex="-1"><h2>Almost there.</h2><p id="sum"></p><p id="how"></p><p class="acts"><a class="btn big" id="resend" href="#">Open it again</a><button type="button" class="plain" id="copy">Copy the details</button><button type="button" class="plain" id="back">Change something</button></p></div>
+</section>
+</main>
+<footer id="visit"><div><h2>Come by</h2><p id="hours"></p><p><a id="mail"></a></p></div><p class="made" id="made"></p></footer>
+<noscript><p class="nojs">Please turn on JavaScript to see the wash and to book.</p></noscript>
+<script src="config.js?v=8"></script><script src="spray.js?v=8"></script><script src="app.js?v=8"></script>
+</body></html>
