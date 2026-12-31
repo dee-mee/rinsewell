@@ -1,6 +1,6 @@
-@font-face{font-family:Lato;font-weight:400;font-display:swap;src:url(fonts/lato-regular.ttf) format("truetype")}
-@font-face{font-family:Lato;font-weight:700;font-display:swap;src:url(fonts/lato-bold.ttf) format("truetype")}
-@font-face{font-family:Lato;font-weight:900;font-display:swap;src:url(fonts/lato-black.ttf) format("truetype")}
+@font-face{font-family:Lato;font-weight:400;font-display:swap;src:url(fonts/lato-regular.woff2) format("woff2")}
+@font-face{font-family:Lato;font-weight:700;font-display:swap;src:url(fonts/lato-bold.woff2) format("woff2")}
+@font-face{font-family:Lato;font-weight:900;font-display:swap;src:url(fonts/lato-black.woff2) format("woff2")}
 :root{--bay:#0d0e10;--foam:#f3f4f3;--red:#d9201a;--ink:#16171a;--mud:#5a4030;--line:#d3d5d4;--pad:clamp(20px,4.5vw,72px)}
 *{box-sizing:border-box;margin:0}section,footer{scroll-margin-top:72px}#wash{scroll-margin-top:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{font:400 1.0625rem/1.55 Lato,system-ui,sans-serif;color:var(--ink);background:var(--bay)}

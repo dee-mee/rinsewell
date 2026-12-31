@@ -6,8 +6,9 @@
 <meta name="description" content="Turn the car, scroll to foam it, rinse it and book your wash.">
 <meta name="theme-color" content="#0d0e10">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23d9201a'/%3E%3Cpath d='M16 6c4 5.500 6.500 8.800 6.500 12.200a6.500 6.500 0 0 1-13 0C9.500 14.800 12 11.500 16 6z' fill='%23fff'/%3E%3C/svg%3E">
-<link rel="preload" href="fonts/lato-black.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="preload" href="frames/turn/048.webp?v=4" as="fetch" fetchpriority="high" crossorigin>
+<link rel="preload" href="fonts/lato-black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <a class="skip" href="#book">Skip to booking</a>
@@ -28,7 +29,7 @@
 </section>
 <section class="wipe" id="wipe">
   <div class="wipe-in"><h2>Go on. Wipe it.</h2><p>Rub the mud off with your <span class="fine">mouse</span><span class="coarse">finger</span>.</p></div>
-  <div class="pane"><img src="img/clean.webp?v=8" alt="The same car, clean and wet" width="1920" height="1080" decoding="async"><canvas id="mud" aria-hidden="true"></canvas><button type="button" class="again" hidden>Make it dirty again</button></div>
+  <div class="pane"><img src="img/clean.webp?v=9" alt="The same car, clean and wet" width="1920" height="1080" decoding="async" loading="lazy"><canvas id="mud" aria-hidden="true"></canvas><button type="button" class="again" hidden>Make it dirty again</button></div>
 </section>
 <section class="book" id="book">
   <form id="form" novalidate>
@@ -47,5 +48,5 @@
 </main>
 <footer id="visit"><div><h2>Come by</h2><p id="hours"></p><p><a id="mail"></a></p></div><p class="made" id="made"></p></footer>
 <noscript><p class="nojs">Please turn on JavaScript to see the wash and to book.</p></noscript>
-<script src="config.js?v=8"></script><script src="spray.js?v=8"></script><script src="app.js?v=8"></script>
+<script src="config.js?v=9"></script><script src="spray.js?v=9"></script><script src="app.js?v=9"></script>
 </body></html>

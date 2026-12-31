@@ -11,9 +11,11 @@
 
   // Files are fetched once and kept small. Only the frames around the current position are unpacked, off the main thread, so scrolling never waits for a picture.
   const files = {}, live = new Map(), busy = new Set(), KEEP = 44; for (const k in COUNT) files[k] = Array(COUNT[k]).fill(null);
-  const queue = [["turn", REST]]; for (const st of Math.min(innerWidth, innerHeight) < 600 ? [12, 6, 2] : [12, 6, 3, 1]) for (const [k] of PH) for (let i = 0; i < COUNT[k]; i++) if (i % st === 0 || i === COUNT[k] - 1) queue.push([k, i]);
+  const queue = [["turn", REST]]; for (const st of Math.min(innerWidth, innerHeight) < 600 ? [24, 12, 6, 2] : [24, 12, 6, 3, 1]) for (const [k] of PH) for (let i = 0; i < COUNT[k]; i++) if (i % st === 0 || i === COUNT[k] - 1) queue.push([k, i, st]);
   const asked = new Set(); let at = 0;
-  const pump = async () => { while (at < queue.length) { const [k, i] = queue[at++], id = k + i; if (asked.has(id)) continue; asked.add(id); try { const r = await fetch(url(k, i)); if (r.ok) { files[k][i] = await r.blob(); want(); } } catch {} } };
+  const pump = async () => { while (at < queue.length) { // inside each pass, the step the visitor is looking at comes first
+    const here = PH[Math.max(0, phase)][0], j = queue.findIndex((q, n) => n >= at && q[2] === queue[at][2] && q[0] === here); if (j > at) queue.splice(at, 0, ...queue.splice(j, 1));
+    const [k, i] = queue[at++], id = k + i; if (asked.has(id)) continue; asked.add(id); try { const r = await fetch(url(k, i)); if (r.ok) { files[k][i] = await r.blob(); want(); } } catch {} } };
   const unpack = async (k, i) => { const id = k + "/" + i; if (live.has(id)) { const b = live.get(id); live.delete(id); live.set(id, b); return; } if (busy.has(id) || busy.size > 1 || !files[k][i]) return; busy.add(id);
     try { const b = await createImageBitmap(files[k][i]); live.set(id, b); while (live.size > KEEP) { const [old, x] = live.entries().next().value; live.delete(old); x.close(); } dirty = true; } catch { files[k][i] = null; } busy.delete(id); want(); };
   let aim = [["turn", REST]]; const want = () => { for (const [k, i] of aim) { let f = i; if (!files[k][f]) { f = -1; for (let d = 1; d < COUNT[k]; d++) { if (files[k][i - d]) { f = i - d; break; } if (files[k][i + d]) { f = i + d; break; } } } if (f >= 0) unpack(k, f); } };
@@ -74,7 +76,7 @@
   mud.addEventListener("pointermove", e => { if (e.pointerType !== "mouse" && !last) return; last = spot(e); add(last); });
   for (const c of [mud, cv]) c.addEventListener("mousedown", e => e.preventDefault());
   mud.addEventListener("pointerdown", e => { last = spot(e); add(last); add(last); }); for (const ev of ["pointerleave", "pointerup", "pointercancel"]) mud.addEventListener(ev, e => { if (ev === "pointerleave" || e.pointerType !== "mouse") { last = null; path.push(null); } });
-  again.addEventListener("click", () => { strokes = 0; mud.style.transition = ""; cover(); }); dirt.onload = () => dirt.decode().then(cover, cover); dirt.src = "img/dirty.webp?v=4"; let mw = innerWidth; addEventListener("resize", () => { if (innerWidth !== mw) { mw = innerWidth; strokes = 0; cover(); } });
+  again.addEventListener("click", () => { strokes = 0; mud.style.transition = ""; cover(); }); dirt.onload = () => dirt.decode().then(cover, cover); new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { o.disconnect(); dirt.src = "img/dirty.webp?v=4"; } }, { rootMargin: "250% 0px" }).observe(mud); let mw = innerWidth; addEventListener("resize", () => { if (innerWidth !== mw) { mw = innerWidth; strokes = 0; cover(); } });
 
   /* ---------- booking ---------- */
   const money = n => `${S.currency} ${n.toLocaleString("en")}`, long = m => m < 60 ? `${m} min` : `${m / 60} hours`, esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
