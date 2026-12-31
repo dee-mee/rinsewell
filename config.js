@@ -2,7 +2,7 @@
 window.SITE = {
   name: "rinsewell",
   email: "mugurederek11@gmail.com",   // bookings go here
-  whatsapp: "",                        // e.g. "254700000000" (country code, no +). When set, bookings open in WhatsApp instead.
+  whatsapp: "254187254449",                        // e.g. "254700000000" (country code, no +). When set, bookings open in WhatsApp instead.
   currency: "KSh",
   washes: [
     { id: "quick",  name: "Quick rinse",    price: 500,  mins: 15, what: "Outside rinse, wheels and a hand dry." },
